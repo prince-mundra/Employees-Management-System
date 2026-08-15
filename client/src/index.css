@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --ems-sidebar: #151a2f;
+    --ems-sidebar-soft: #202742;
+    --ems-primary: #5b3df5;
+    --ems-primary-hover: #4c2ee6;
+    --ems-page: #f7f8fc;
+    --ems-text: #111827;
+    --ems-muted: #6b7280;
+    --ems-border: #e7eaf1;
+}
+
+* { font-family: "Outfit", "Inter", sans-serif; }
+html, body, #root { min-height: 100%; }
+body { @apply bg-[#f7f8fc] text-slate-900 antialiased; }
+
+@layer utilities {
+    .card { @apply bg-white rounded-[10px] border border-[#e7eaf1] shadow-[0_1px_2px_rgba(15,23,42,0.03)]; }
+    .card-hover { @apply hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_10px_24px_rgba(15,23,42,0.06)] transition-all duration-200; }
+
+    .btn-primary { @apply inline-flex items-center justify-center bg-[#5b3df5] text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#4c2ee6] transition-colors duration-200 shadow-none active:scale-[0.99]; }
+    .btn-secondary { @apply inline-flex items-center justify-center bg-white text-slate-700 border border-[#e2e5ec] px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-50 hover:border-slate-300 transition-colors duration-200; }
+
+    input, select, textarea { @apply w-full min-h-10 px-3.5 bg-white border border-[#e0e4ec] rounded-lg outline-none focus:ring-2 focus:ring-[#5b3df5]/15 focus:border-[#5b3df5] transition-all duration-150 text-sm text-slate-800 placeholder:text-slate-400; }
+    textarea { @apply py-2.5; }
+    input:disabled, select:disabled, textarea:disabled { @apply cursor-not-allowed opacity-70 bg-slate-50; }
+
+    .table-modern { @apply w-full text-left text-sm; }
+    .table-modern thead { @apply text-[11px] font-semibold text-slate-500 uppercase tracking-[0.055em]; }
+    .table-modern thead th { @apply px-5 py-3.5 bg-[#fafbfc] border-b border-[#e7eaf1] whitespace-nowrap; }
+    .table-modern tbody { @apply divide-y divide-[#edf0f4]; }
+    .table-modern tbody tr { @apply bg-white hover:bg-[#fafbff] transition-colors duration-150; }
+    .table-modern tbody td { @apply px-5 py-4 text-slate-600 align-middle; }
+
+    .badge { @apply inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold leading-none; }
+    .badge-success { @apply bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/10; }
+    .badge-warning { @apply bg-amber-50 text-amber-700 ring-1 ring-amber-600/10; }
+    .badge-danger { @apply bg-rose-50 text-rose-700 ring-1 ring-rose-600/10; }
+
+    .page-header { @apply mb-7; }
+    .page-title { @apply text-[26px] leading-8 font-semibold text-slate-900 tracking-[-0.025em]; }
+    .page-subtitle { @apply text-slate-500 text-sm mt-1.5; }
+
+    .filter-control { @apply min-h-10 bg-white border border-[#e0e4ec] rounded-lg text-sm text-slate-600; }
+    .section-label { @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400; }
+
+    .dark body { @apply bg-slate-950 text-slate-100; }
+    .dark .card { @apply bg-slate-900 border-slate-800 shadow-none; }
+    .dark .page-title { @apply text-white; }
+    .dark .page-subtitle { @apply text-slate-400; }
+    .dark input, .dark select, .dark textarea { @apply bg-slate-900 border-slate-700 text-slate-100 placeholder:text-slate-500; }
+    .dark .btn-secondary { @apply bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800; }
+    .dark .table-modern thead th { @apply bg-slate-800 border-slate-700 text-slate-400; }
+    .dark .table-modern tbody { @apply divide-slate-800; }
+    .dark .table-modern tbody tr { @apply bg-slate-900 hover:bg-slate-800; }
+    .dark .table-modern tbody td { @apply text-slate-300; }
+
+    .animate-fade-in { animation: fadeIn 0.22s ease-out; }
+    .animate-slide-up { animation: slideUp 0.24s ease-out; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+::selection { @apply bg-violet-100 text-violet-900; }
